@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorgix Designs Pots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, crafted, Scandinavian shop: few hues, lots of air
+   IDEA   a small plant studio's shop window: the real pots on the real sideboard
+   PICTURE the owner's photos, large; plus one drawn cross-section of the pot
+   COLOUR white ground, deep leaf green field, copper accent from the saucer, walnut neutral
+   TYPE   Manrope 800 display + Manrope text
+   LAYOUT hero photo bleeding right with title in the green field; then products, how it works, order form, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1712);
+--ink:light-dark(#142019,#e9efe9);
+--soft:light-dark(#4b5a50,#a9b7ad);
+--leaf:light-dark(#22553a,#2c6a48);
+--leafink:#f2f7f3;
+--copper:light-dark(#b8733f,#d69460);
+--panel:light-dark(#f3f6f2,#17221b);
+--line:light-dark(#dce4dd,#2a3a30);
+--wood:#5a3825}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:34em}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px Manrope,sans-serif;border:0;background:none;color:var(--soft);padding:8px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{background:var(--leaf);color:var(--leafink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch}
+.hero .txt{padding:clamp(36px,6vw,90px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero .lead{color:#d6e6db}
+.hero .ph{position:relative;min-height:460px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.pri{background:var(--copper);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sec{border-color:#d6e6db;color:var(--leafink);background:none}
+.btn:focus-visible,.lang button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:#d6e6db}
+.facts b{display:block;font-size:22px;color:#fff}
+/* products */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/4.2;object-fit:cover}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{font-size:26px;font-weight:800;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.specs{margin:6px 0 10px;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.specs li{padding:6px 0;border-top:1px solid var(--line)}
+.card .btn{align-self:flex-start;margin-top:auto}
+.note{font-size:14px;color:var(--soft)}
+/* how */
+.how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fig{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.fig svg{width:100%;height:auto;display:block}
+.fig text{font:600 13px Manrope,sans-serif;fill:var(--ink)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.steps .n{width:36px;height:36px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps h3{font-size:18px;margin-bottom:2px}
+.steps p{color:var(--soft);margin:0}
+/* gallery */
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:24px;list-style:none;padding:0}
+.story li{display:flex;flex-direction:column;gap:10px}
+.story img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#f6f8f5}
+.story img.contain{object-fit:contain}
+.story h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.story h3 span{width:28px;height:28px;flex:none;border-radius:50%;background:var(--copper);color:#fff;font-size:14px;display:grid;place-items:center}
+.story p{color:var(--soft);margin:0;font-size:15px}
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:24px}
+.gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+/* order */
+.order{background:var(--panel);border-top:1px solid var(--line)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+form{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.out{display:none;border:1.5px dashed var(--copper);border-radius:12px;padding:14px;background:var(--panel)}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;margin:8px 0 12px}
+.mail{font-weight:800;font-size:20px;overflow-wrap:anywhere}
+.contact p{color:var(--soft)}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+footer{background:var(--wood);color:#f1e7df}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);font-size:15px}
+@media(max-width:860px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.how .wrap,.order .wrap{grid-template-columns:minmax(0,1fr)}.hero .ph{min-height:420px;order:-1}.gal{grid-template-columns:1fr 1fr}.gal img:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+@media(max-width:600px){.grid2,.two{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero .ph{min-height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top" aria-label="Jorgix Designs">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16c-3 4-3 8 0 12-2 4-2 6 0 8H8c2-2 2-4 0-8 3-4 3-8 0-12z" fill="#cfd8d2" stroke="currentColor" stroke-width="1.5"/><ellipse cx="16" cy="27" rx="12" ry="3" fill="#b8733f"/></svg>
+    Jorgix Designs
+  </a>
+  <div class="links">
+    <a href="#pots" data-da="Potter" data-en="Pots">Potter</a>
+    <a href="#how" data-da="Sådan virker den" data-en="How it works">Sådan virker den</a>
+    <a href="#story" data-da="Historien" data-en="The story">Historien</a>
+    <a href="#order" data-da="Bestil" data-en="Order">Bestil</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="l-da" aria-pressed="true">DA</button>
+    <button type="button" id="l-en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1 data-da="Orkidépotter, der lader rødderne se lyset" data-en="Orchid pots that let the roots see the light">Orkidépotter, der lader rødderne se lyset</h1>
+    <p class="lead" data-da="Gennemsigtige, 3D-printede potter med indbygget fugtbakke. Designet og printet i Aarhus – én ad gangen." data-en="Translucent, 3D-printed pots with a built-in humidity saucer. Designed and printed in Aarhus, one at a time.">Gennemsigtige, 3D-printede potter med indbygget fugtbakke. Designet og printet i Aarhus – én ad gangen.</p>
+    <div class="btns">
+      <a class="btn pri" href="#order" data-da="Bestil en potte" data-en="Order a pot">Bestil en potte</a>
+      <a class="btn sec" href="#how" data-da="Sådan virker den" data-en="How it works">Sådan virker den</a>
+    </div>
+    <div class="facts">
+      <span><b>PETG</b><span data-da="vandfast og holdbar" data-en="waterproof and durable">vandfast og holdbar</span></span>
+      <span><b data-da="Drej af" data-en="Twist off">Drej af</b><span data-da="nem rengøring" data-en="easy to clean">nem rengøring</span></span>
+      <span><b>Aarhus</b><span data-da="lokalt håndværk" data-en="made locally">lokalt håndværk</span></span>
+    </div>
+  </div>
+  <div class="ph"><img src="img/hero.jpg" alt="Gennemsigtig orkidépotte med kobberfarvet underskål og en grøn orkidé" data-alt-en="Translucent orchid pot with a copper saucer and a green orchid"></div>
+</div></header>
+
+<section class="band" id="pots"><div class="wrap">
+  <h2 data-da="Potterne" data-en="The pots">Potterne</h2>
+  <p class="lead" data-da="Hver potte printes, når du bestiller. Skriv til mig, så aftaler vi farve, levering eller afhentning." data-en="Every pot is printed when you order. Send me a message and we agree on colour, delivery or pick-up.">Hver potte printes, når du bestiller. Skriv til mig, så aftaler vi farve, levering eller afhentning.</p>
+  <div class="grid2">
+    <article class="card">
+      <img src="img/orchid.jpg" alt="Orkidépotte i klar PETG med kobber underskål" data-alt-en="Orchid pot in clear PETG with copper saucer">
+      <div class="body">
+        <div class="row"><h3 data-da="Orkidépotte – Klar" data-en="Orchid pot – Clear">Orkidépotte – Klar</h3><span class="price">249 kr</span></div>
+        <ul class="specs">
+          <li data-da="Ø 13,5 cm · højde 14 cm · til en almindelig Phalaenopsis" data-en="Ø 13.5 cm · 14 cm tall · fits a standard Phalaenopsis">Ø 13,5 cm · højde 14 cm · til en almindelig Phalaenopsis</li>
+          <li data-da="Gennemsigtig potte, kobberfarvet underskål" data-en="Translucent pot, copper-coloured saucer">Gennemsigtig potte, kobberfarvet underskål</li>
+          <li data-da="Hævet kuppelbund, 64 drænhuller, luftslidser" data-en="Raised dome floor, 64 drainage holes, air slots">Hævet kuppelbund, 64 drænhuller, luftslidser</li>
+        </ul>
+        <a class="btn pri" href="#order" data-pick="clear" data-da="Bestil denne" data-en="Order this one">Bestil denne</a>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/mini.jpg" alt="Lille orkidépotte i kobberfarve med en lille orkidé" data-alt-en="Small copper-coloured orchid pot with a small orchid">
+      <div class="body">
+        <div class="row"><h3 data-da="Mini – Kobber" data-en="Mini – Copper">Mini – Kobber</h3><span class="price">149 kr</span></div>
+        <ul class="specs">
+          <li data-da="Til mini-orkidéer og stiklinger" data-en="For mini orchids and cuttings">Til mini-orkidéer og stiklinger</li>
+          <li data-da="Hele potten i kobberfarvet PETG" data-en="Whole pot in copper-coloured PETG">Hele potten i kobberfarvet PETG</li>
+          <li data-da="Samme form og samme fugtbakke-princip" data-en="Same shape, same humidity-saucer idea">Samme form og samme fugtbakke-princip</li>
+        </ul>
+        <a class="btn pri" href="#order" data-pick="mini" data-da="Bestil denne" data-en="Order this one">Bestil denne</a>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/corner.jpg" alt="Orkidé plantet i den klare potte" data-alt-en="Orchid planted in the clear pot">
+      <div class="body">
+        <div class="row"><h3 data-da="Gavesæt – potte med orkidé" data-en="Gift set – pot with orchid">Gavesæt – potte med orkidé</h3><span class="price">449 kr</span></div>
+        <ul class="specs">
+          <li data-da="Orkidépotte – Klar med en Phalaenopsis plantet i bark" data-en="Orchid pot – Clear with a Phalaenopsis planted in bark">Orkidépotte – Klar med en Phalaenopsis plantet i bark</li>
+          <li data-da="Klar til at give væk – ingen omplantning" data-en="Ready to give – no repotting needed">Klar til at give væk – ingen omplantning</li>
+          <li data-da="Orkidéens farve afhænger af, hvad der er på lager" data-en="Orchid colour depends on what is in stock">Orkidéens farve afhænger af, hvad der er på lager</li>
+        </ul>
+        <a class="btn pri" href="#order" data-pick="gift" data-da="Bestil denne" data-en="Order this one">Bestil denne</a>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/duo.jpg" alt="Mini potte ved siden af den store potte" data-alt-en="Mini pot next to the large pot">
+      <div class="body">
+        <div class="row"><h3 data-da="Mini-sæt – 3 stk." data-en="Mini set – 3 pots">Mini-sæt – 3 stk.</h3><span class="price">379 kr</span></div>
+        <ul class="specs">
+          <li data-da="Tre mini-potter i kobberfarvet PETG" data-en="Three mini pots in copper-coloured PETG">Tre mini-potter i kobberfarvet PETG</li>
+          <li data-da="Til en række små orkidéer eller stiklinger i vindueskarmen" data-en="For a row of small orchids or cuttings on the windowsill">Til en række små orkidéer eller stiklinger i vindueskarmen</li>
+          <li data-da="Spar 68 kr i forhold til tre enkelte" data-en="Save 68 kr compared to three single pots">Spar 68 kr i forhold til tre enkelte</li>
+        </ul>
+        <a class="btn pri" href="#order" data-pick="miniset" data-da="Bestil denne" data-en="Order this one">Bestil denne</a>
+      </div>
+    </article>
+  </div>
+  <p class="note" data-da="Andre farver og størrelser efter aftale." data-en="Other colours and sizes on request.">Andre farver og størrelser efter aftale.</p>
+</div></section>
+
+<section class="band how" id="how" style="background:var(--panel)"><div class="wrap">
+  <div class="fig" aria-label="Snit gennem potten">
+    <svg viewBox="0 0 620 420" role="img">
+      <defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#e6eef0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfdade"/></linearGradient></defs>
+      <path d="M150 60 C175 140 185 200 175 330 L345 330 C335 200 345 140 370 60" fill="none" stroke="#9fb4bc" stroke-width="6"/>
+      <path d="M150 60 C175 140 185 200 175 330 L345 330 C335 200 345 140 370 60 Z" fill="url(#w)" opacity=".45"/>
+      <path d="M178 288 Q260 262 342 288" fill="none" stroke="#9fb4bc" stroke-width="6"/>
+      <g fill="#6b4a32">
+        <ellipse cx="215" cy="262" rx="14" ry="8"/><ellipse cx="250" cy="248" rx="16" ry="9"/><ellipse cx="290" cy="256" rx="14" ry="8"/>
+        <ellipse cx="232" cy="222" rx="15" ry="8"/><ellipse cx="275" cy="214" rx="16" ry="9"/><ellipse cx="315" cy="228" rx="12" ry="7"/>
+        <ellipse cx="205" cy="190" rx="13" ry="7"/><ellipse cx="255" cy="180" rx="15" ry="8"/><ellipse cx="300" cy="188" rx="14" ry="8"/>
+      </g>
+      <path d="M255 170 C230 120 170 110 120 120 M262 168 C290 110 350 95 400 112 M258 172 C260 120 262 90 270 50" fill="none" stroke="#2f6b3a" stroke-width="12" stroke-linecap="round"/>
+      <path d="M120 330 Q120 362 150 365 L370 365 Q400 362 400 330" fill="#b8733f"/>
+      <rect x="178" y="306" width="164" height="22" fill="#7fb3d5" opacity=".75"/>
+      <path d="M125 335 L175 335 M345 335 L395 335" stroke="#7fb3d5" stroke-width="10"/>
+      <g stroke="var(--ink)" stroke-width="1.4" fill="none">
+        <path d="M372 80 L420 60"/><path d="M342 288 L420 270"/><path d="M342 318 L420 320"/><path d="M398 352 L440 380"/>
+      </g>
+      <text x="424" y="58" data-da="Lys til rødderne" data-en="Light to the roots">Lys til rødderne</text>
+      <text x="424" y="268" data-da="Hævet kuppelbund" data-en="Raised dome floor">Hævet kuppelbund</text>
+      <text x="424" y="324" data-da="Vandreservoir" data-en="Water reservoir">Vandreservoir</text>
+      <text x="300" y="398" data-da="Underskål – drej af" data-en="Saucer – twist off">Underskål – drej af</text>
+    </svg>
+  </div>
+  <div>
+    <h2 data-da="Rødderne står aldrig i vand" data-en="The roots never stand in water">Rødderne står aldrig i vand</h2>
+    <p class="lead" data-da="Orkidéer vokser i bark og hader våde fødder. Potten holder vandet under rødderne og giver dem fugt, luft og lys." data-en="Orchids grow in bark and hate wet feet. The pot keeps the water below the roots and gives them humidity, air and light.">Orkidéer vokser i bark og hader våde fødder. Potten holder vandet under rødderne og giver dem fugt, luft og lys.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3 data-da="Vand ovenfra" data-en="Water from the top">Vand ovenfra</h3><p data-da="Overskydende vand løber gennem 64 huller i kuppelbunden ned i underskålen." data-en="Excess water runs through 64 holes in the dome floor into the saucer.">Overskydende vand løber gennem 64 huller i kuppelbunden ned i underskålen.</p></div></li>
+      <li><span class="n">2</span><div><h3 data-da="Fugt, ikke vand" data-en="Humidity, not water">Fugt, ikke vand</h3><p data-da="Vandet kan aldrig nå op til barken. Det fordamper og holder luften om rødderne fugtig." data-en="The water can never reach the bark. It evaporates and keeps the air around the roots moist.">Vandet kan aldrig nå op til barken. Det fordamper og holder luften om rødderne fugtig.</p></div></li>
+      <li><span class="n">3</span><div><h3 data-da="Lys og luft" data-en="Light and air">Lys og luft</h3><p data-da="Gennemsigtige vægge og luftslidser – så kan du også se, hvornår rødderne er tørre." data-en="Translucent walls and air slots – and you can see when the roots are dry.">Gennemsigtige vægge og luftslidser – så kan du også se, hvornår rødderne er tørre.</p></div></li>
+      <li><span class="n">4</span><div><h3 data-da="Drej af og rengør" data-en="Twist off and clean">Drej af og rengør</h3><p data-da="Potten låses fast i underskålen med et skjult klik. Drej, løft og skyl skålen." data-en="The pot locks into the saucer with a hidden click. Twist, lift and rinse the saucer.">Potten låses fast i underskålen med et skjult klik. Drej, løft og skyl skålen.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="story"><div class="wrap">
+  <h2 data-da="Fra skitse til potte" data-en="From sketch to pot">Fra skitse til potte</h2>
+  <p class="lead" data-da="Hver detalje er tegnet, printet, testet med en rigtig orkidé og forbedret – her i Aarhus." data-en="Every detail was drawn, printed, tested with a real orchid and improved – here in Aarhus.">Hver detalje er tegnet, printet, testet med en rigtig orkidé og forbedret – her i Aarhus.</p>
+  <ol class="story">
+    <li><img src="img/step_sketch.jpg" alt="Håndtegnet skitse af potten og underskålen" data-alt-en="Hand-drawn sketch of the pot and saucer">
+      <h3><span>1</span><b data-da="Skitsen" data-en="The sketch">Skitsen</b></h3>
+      <p data-da="Det startede på notesblokken: en potte, der smalner ind på midten, og en rund underskål med bølget kant." data-en="It started on a notepad: a pot that narrows at the waist, and a round saucer with a curled rim.">Det startede på notesblokken: en potte, der smalner ind på midten, og en rund underskål med bølget kant.</p></li>
+    <li><img src="img/step_fusion.jpg" alt="3D-model af potten og underskålen i Fusion" data-alt-en="3D model of the pot and saucer in Fusion">
+      <h3><span>2</span><b data-da="Designet" data-en="The design">Designet</b></h3>
+      <p data-da="Tegnet op i 3D i Fusion: kuppelbunden over vandet, ribberne under den og den skjulte lås i midten." data-en="Modelled in 3D in Fusion: the dome floor above the water, the ribs under it and the hidden lock in the middle.">Tegnet op i 3D i Fusion: kuppelbunden over vandet, ribberne under den og den skjulte lås i midten.</p></li>
+    <li><img src="img/step_proto.jpg" alt="Tidlig prototype af potten i klar PETG" data-alt-en="Early prototype of the pot in clear PETG">
+      <h3><span>3</span><b data-da="Prototyperne" data-en="The prototypes">Prototyperne</b></h3>
+      <p data-da="De første print testede form, huller og vandgennemløb. Hver version blev prøvet og justeret." data-en="The first prints tested the shape, the holes and how the water flows. Each version was tried and adjusted.">De første print testede form, huller og vandgennemløb. Hver version blev prøvet og justeret.</p></li>
+    <li><img src="img/orchid.jpg" alt="Den færdige potte med en orkidé" data-alt-en="The finished pot with an orchid">
+      <h3><span>4</span><b data-da="Den færdige potte" data-en="The finished pot">Den færdige potte</b></h3>
+      <p data-da="Klar potte, kobberfarvet underskål og en glad orkidé – printet, når du bestiller." data-en="Clear pot, copper saucer and a happy orchid – printed when you order.">Klar potte, kobberfarvet underskål og en glad orkidé – printet, når du bestiller.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-da="Hjemme på skænken" data-en="At home on the sideboard">Hjemme på skænken</h2>
+  <div class="gal">
+    <img src="img/corner.jpg" alt="To potter med orkidéer på en skænk" data-alt-en="Two pots with orchids on a sideboard">
+    <img src="img/duo.jpg" alt="Klar potte og mini potte side om side" data-alt-en="Clear pot and mini pot side by side">
+    <img src="img/hero.jpg" alt="Nærbillede af den klare potte" data-alt-en="Close-up of the clear pot">
+  </div>
+</div></section>
+
+<section class="band order" id="order"><div class="wrap">
+  <div class="contact">
+    <h2 data-da="Bestil – skriv til mig" data-en="Order – send me a message">Bestil – skriv til mig</h2>
+    <p class="lead" data-da="Udfyld formularen. Den laver en færdig besked, som du sender på e-mail. Jeg svarer med pris for levering eller en tid til afhentning i Aarhus." data-en="Fill in the form. It writes a ready message for you to send by email. I reply with the delivery price or a pick-up time in Aarhus.">Udfyld formularen. Den laver en færdig besked, som du sender på e-mail. Jeg svarer med pris for levering eller en tid til afhentning i Aarhus.</p>
+    <p data-da="Eller skriv direkte til:" data-en="Or write directly to:">Eller skriv direkte til:</p>
+    <p class="mail">jorgefilp@gmail.com</p>
+  </div>
+  <form id="f" novalidate>
+    <div class="two">
+      <label><span data-da="Navn" data-en="Name">Navn</span><input id="name" autocomplete="name" required></label>
+      <label><span data-da="E-mail" data-en="Email">E-mail</span><input id="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="two">
+      <label><span data-da="Potte" data-en="Pot">Potte</span>
+        <select id="pot">
+          <option value="clear" data-da="Orkidépotte – Klar (249 kr)" data-en="Orchid pot – Clear (249 kr)">Orkidépotte – Klar (249 kr)</option>
+          <option value="mini" data-da="Mini – Kobber (149 kr)" data-en="Mini – Copper (149 kr)">Mini – Kobber (149 kr)</option>
+          <option value="gift" data-da="Gavesæt – potte med orkidé (449 kr)" data-en="Gift set – pot with orchid (449 kr)">Gavesæt – potte med orkidé (449 kr)</option>
+          <option value="miniset" data-da="Mini-sæt – 3 stk. (379 kr)" data-en="Mini set – 3 pots (379 kr)">Mini-sæt – 3 stk. (379 kr)</option>
+          <option value="custom" data-da="Anden farve / størrelse" data-en="Other colour / size">Anden farve / størrelse</option>
+        </select></label>
+      <label><span data-da="Antal" data-en="Quantity">Antal</span><input id="qty" type="number" min="1" max="20" value="1"></label>
+    </div>
+    <label><span data-da="Levering" data-en="Delivery">Levering</span>
+      <select id="ship">
+        <option value="pickup" data-da="Afhentning i Aarhus" data-en="Pick-up in Aarhus">Afhentning i Aarhus</option>
+        <option value="post" data-da="Send med posten (pris oplyses)" data-en="Send by post (price on request)">Send med posten (pris oplyses)</option>
+      </select></label>
+    <label><span data-da="Besked (valgfri)" data-en="Message (optional)">Besked (valgfri)</span><textarea id="msg"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn pri" type="submit" data-da="Lav min bestilling" data-en="Create my order">Lav min bestilling</button>
+    <div class="out" id="out" aria-live="polite">
+      <strong data-da="Din besked er klar – send den til jorgefilp@gmail.com:" data-en="Your message is ready – send it to jorgefilp@gmail.com:">Din besked er klar – send den til jorgefilp@gmail.com:</strong>
+      <pre id="txt"></pre>
+      <div class="btns">
+        <a class="btn pri" id="mailto" href="#" data-da="Åbn i e-mail" data-en="Open in email">Åbn i e-mail</a>
+        <button class="btn" type="button" id="copy" style="border-color:var(--copper);color:var(--ink);background:none" data-da="Kopiér besked" data-en="Copy message">Kopiér besked</button>
+      </div>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Jorgix Designs</b> · Aarhus</span>
+  <span data-da="Designet og 3D-printet i PETG" data-en="Designed and 3D-printed in PETG">Designet og 3D-printet i PETG</span>
+  <span>jorgefilp@gmail.com</span>
+</div></footer>
+
+<script>
+{
+const EMAIL='jorgefilp@gmail.com';
+let lang='da';
+try{lang=localStorage.getItem('jx-lang')||'da'}catch(e){}
+const T={
+  da:{subj:'Bestilling – Jorgix Designs',hi:'Hej Jorge,',want:'Jeg vil gerne bestille:',qty:'Antal',del:'Levering',from:'Navn',mail:'E-mail',msg:'Besked',bye:'Venlig hilsen',copied:'Kopieret',need:'Skriv dit navn og en gyldig e-mail.'},
+  en:{subj:'Order – Jorgix Designs',hi:'Hi Jorge,',want:'I would like to order:',qty:'Quantity',del:'Delivery',from:'Name',mail:'Email',msg:'Message',bye:'Best regards',copied:'Copied',need:'Please enter your name and a valid email.'}
+};
+const $=id=>document.getElementById(id);
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-da]').forEach(el=>{el.textContent=el.dataset[l]});
+  document.querySelectorAll('img[data-alt-en]').forEach(el=>{if(!el.dataset.altDa)el.dataset.altDa=el.alt;el.alt=l==='en'?el.dataset.altEn:el.dataset.altDa});
+  $('l-da').setAttribute('aria-pressed',l==='da');$('l-en').setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('jx-lang',l)}catch(e){}
+  if($('out').classList.contains('show'))build();
+}
+$('l-da').addEventListener('click',()=>setLang('da'));
+$('l-en').addEventListener('click',()=>setLang('en'));
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('pot').value=a.dataset.pick}));
+function build(){
+  const t=T[lang],pot=$('pot').selectedOptions[0].textContent,ship=$('ship').selectedOptions[0].textContent;
+  const body=[t.hi,'',t.want,'- '+pot,t.qty+': '+($('qty').value||1),t.del+': '+ship,'',
+    ($('msg').value.trim()?t.msg+': '+$('msg').value.trim()+'\n':''),
+    t.bye,$('name').value.trim(),t.mail+': '+$('email').value.trim()].join('\n');
+  $('txt').textContent=body;
+  $('mailto').href='mailto:'+EMAIL+'?subject='+encodeURIComponent(t.subj)+'&body='+encodeURIComponent(body);
+  $('out').classList.add('show');
+}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=$('name').value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim());
+  $('err').textContent=ok?'':T[lang].need;
+  if(ok)build();
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('txt').textContent);$('copy').textContent=T[lang].copied}catch(e){
+    const r=document.createRange();r.selectNodeContents($('txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+});
+setLang(lang==='en'?'en':'da');
+}
+</script>
+</body>
+</html>
